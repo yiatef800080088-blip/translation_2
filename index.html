@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Translate</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f1f3f4;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Blue header */
+    header {
+      background-color: #1a73e8;
+      color: white;
+      text-align: center;
+      padding: 20px 0;
+      font-size: 32px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      position: relative;
+    }
+
+    /* Blue line under header */
+    header::after {
+      content: "";
+      display: block;
+      width: 100%;
+      height: 6px;
+      background-color: #1a73e8;
+      position: absolute;
+      bottom: 0;
+      left: 0;
+    }
+
+    /* Container */
+    .container {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      margin-top: 50px;
+      gap: 20px;
+    }
+
+    /* Boxes for input/output */
+    .box {
+      background-color: white;
+      width: 400px;
+      min-height: 200px;
+      border-radius: 8px;
+      border: 2px solid #000; /* Black border */
+      padding: 20px;
+      position: relative;
+    }
+
+    /* Blue line under textarea box */
+    .box::after {
+      content: "";
+      display: block;
+      width: 100%;
+      height: 6px; /* نفس سماكة الهيدر */
+      background-color: #1a73e8;
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      border-radius: 0 0 8px 8px;
+    }
+
+    textarea {
+      width: 100%;
+      height: 180px;
+      border: none;
+      outline: none;
+      resize: none;
+      font-size: 28px; /* خط أكبر بكثير */
+      font-family: inherit;
+      margin-bottom: 10px;
+    }
+
+    /* Translate button */
+    .translate-btn {
+      display: block;
+      margin: 30px auto;
+      background-color: #1a73e8;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .translate-btn:hover {
+      background-color: #155fc9;
+    }
+
+    /* Language labels */
+    .lang-label {
+      font-size: 16px;
+      color: #555;
+      margin-bottom: 10px;
+      display: block;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <header>My Translate Clone</header>
+
+ <form method="POST">
+  <div class="container">
+    <div class="box">
+      <label class="lang-label">From:</label>
+      <textarea name="text" placeholder="Enter text...">{{ text }}</textarea>
+    </div>
+    <div class="box">
+      <label class="lang-label">To:</label>
+      <textarea readonly placeholder="Translation will appear here...">{{ translated_text }}</textarea>
+    </div>
+  </div>
+
+    <div style="text-align: center; margin-top: 20px;">
+    <input type="text" name="lang" placeholder="Target language code (e.g., ar, en)" value="{{ lang }}">
+
+  </div>
+  <button class="translate-btn">Translate</button>
+
+</form>
+
+
+</body>
+</html>
